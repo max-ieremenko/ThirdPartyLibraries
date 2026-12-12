@@ -5,7 +5,7 @@ param (
     $GithubToken
 )
 
-task LocalBuild Initialize, Clean, CiBuild, PsCoreTest, ToolTest, UpdateExamples
+task LocalBuild Clean, CiBuild, PsCoreTest, ToolTest, UpdateExamples
 task CiBuild Build, ThirdPartyNotices, UnitTest, Pack
 
 task Pack PackGlobalTool, PackPowerShellModule, PackManualDownload, PackTest
@@ -25,10 +25,6 @@ Enter-Build {
             $packageVersion
         )
     }
-}
-
-task Initialize {
-    $env:GITHUB_SHA = Exec { git rev-parse HEAD }
 }
 
 task Clean {
