@@ -77,7 +77,7 @@ public class GitHubRepositoryTest
     }
 
     [Test]
-    public void Unauthorized()
+    public async Task Unauthorized()
     {
         _mockHttp
             .When(HttpMethod.Get, DummyResponse.Uri)
@@ -86,14 +86,14 @@ public class GitHubRepositoryTest
                 MediaTypeNames.Application.Json,
                 TempFile.OpenResource(GetType(), "GitHubRepositoryTest.Unauthorized.json"));
 
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(() => _sut.GetAsJsonAsync(DummyResponse.Uri, DummyJsonSerializerContext.Default.DummyResponse, default));
+        var ex = await Should.ThrowAsync<InvalidOperationException>(() => _sut.GetAsJsonAsync(DummyResponse.Uri, DummyJsonSerializerContext.Default.DummyResponse, default));
 
         ex.ShouldNotBeNull();
         ex.Message.ShouldContain("Bad credentials");
     }
 
     [Test]
-    public void ApiRateLimitExceeded()
+    public async Task ApiRateLimitExceeded()
     {
         var headers = new Dictionary<string, string>
         {
@@ -110,7 +110,7 @@ public class GitHubRepositoryTest
             .When(HttpMethod.Get, DummyResponse.Uri)
             .Respond(HttpStatusCode.Forbidden, headers, content);
 
-        var actual = Assert.ThrowsAsync<ApiRateLimitExceededException>(() => _sut.GetAsJsonAsync(DummyResponse.Uri, DummyJsonSerializerContext.Default.DummyResponse, default));
+        var actual = await Should.ThrowAsync<ApiRateLimitExceededException>(() => _sut.GetAsJsonAsync(DummyResponse.Uri, DummyJsonSerializerContext.Default.DummyResponse, default));
 
         Console.WriteLine(actual);
 
