@@ -2,6 +2,7 @@
 #Requires -Modules @{ ModuleName="InvokeBuild"; ModuleVersion="5.14.23" }
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 Set-StrictMode -Version Latest
 
 $file = Join-Path $PSScriptRoot 'build-tasks.ps1'

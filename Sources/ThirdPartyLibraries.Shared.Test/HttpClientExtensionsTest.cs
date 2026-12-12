@@ -44,7 +44,7 @@ public class HttpClientExtensionsTest
         using (var client = _mockHttp.ToHttpClient())
         using (var response = await client.GetAsync("https://host.com").ConfigureAwait(false))
         {
-            var ex = Assert.ThrowsAsync<HttpRequestException>(() => response.AssertStatusCodeOk());
+            var ex = await Should.ThrowAsync<HttpRequestException>(() => response.AssertStatusCodeOk());
 
             ex.ShouldNotBeNull();
             ex.Message.ShouldContain("https://host.com");
@@ -70,7 +70,7 @@ public class HttpClientExtensionsTest
     }
 
     [Test]
-    public void InvokeGetAsyncFail()
+    public async Task InvokeGetAsyncFail()
     {
         _mockHttp
             .When(HttpMethod.Get, "https://host.com")
@@ -78,7 +78,7 @@ public class HttpClientExtensionsTest
 
         using (var client = _mockHttp.ToHttpClient())
         {
-            var ex = Assert.ThrowsAsync<HttpRequestException>(() => client.InvokeGetAsync("https://host.com", CancellationToken.None));
+            var ex = await Should.ThrowAsync<HttpRequestException>(() => client.InvokeGetAsync("https://host.com", CancellationToken.None));
 
             ex.ShouldNotBeNull();
             ex.Message.ShouldContain("https://host.com");

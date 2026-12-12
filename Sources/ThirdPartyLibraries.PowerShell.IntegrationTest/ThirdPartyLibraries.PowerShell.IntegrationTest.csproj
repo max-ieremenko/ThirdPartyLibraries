@@ -6,4 +6,9 @@
     <WarningsAsErrors />
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- MIT package reference for test -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
 </Project>
