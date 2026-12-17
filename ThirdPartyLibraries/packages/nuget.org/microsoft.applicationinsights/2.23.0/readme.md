@@ -3,7 +3,7 @@ Microsoft.ApplicationInsights [2.23.0](https://www.nuget.org/packages/Microsoft.
 
 Used by: ThirdPartyLibraries internal
 
-Target frameworks: net10.0, net8.0, net9.0
+Target frameworks: net10.0
 
 License: [MIT](../../../../licenses/mit) 
 
