@@ -3,7 +3,7 @@ System.Runtime.CompilerServices.Unsafe [6.1.2](https://www.nuget.org/packages/Sy
 
 Used by: ThirdPartyLibraries
 
-Target frameworks: net10.0, net8.0, net9.0, netstandard2.1
+Target frameworks: net10.0, netstandard2.1
 
 License: [MIT](../../../../licenses/mit) 
 
