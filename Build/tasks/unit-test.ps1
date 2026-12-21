@@ -6,7 +6,7 @@ param (
     $BinPath,
 
     [Parameter(Mandatory = $true)]
-    [ValidateSet('net10.0')] 
+    [ValidateSet('net10.0', 'net11.0')] 
     [string]
     $Framework
 )
