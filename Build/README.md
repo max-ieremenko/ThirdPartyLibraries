@@ -8,7 +8,7 @@ build-locally.ps1 is designed to run on windows. To run CI build locally
 
 - install dependencies
 
-[net10.0 sdk](https://dotnet.microsoft.com/download/dotnet/10.0), 
+[net11.0 sdk](https://dotnet.microsoft.com/download/dotnet/11.0), 
 [InvokeBuild](https://www.powershellgallery.com/packages/InvokeBuild)
 
     ``` powershell

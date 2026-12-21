@@ -15,6 +15,7 @@ $ErrorActionPreference = 'Stop'
 
 if (-not $List -or ('.net' -in $List)) {
     $install = Join-Path $PSScriptRoot 'scripts/Install-DotNet.ps1'
+    & $install '10.0.405'
     & $install (Get-Content -Raw (Join-Path $PSScriptRoot '../Sources/global.json') | ConvertFrom-Json).sdk.version
 }
 
