@@ -3,7 +3,7 @@ NUnit3TestAdapter [6.4.0](https://www.nuget.org/packages/NUnit3TestAdapter/6.4.0
 
 Used by: ThirdPartyLibraries internal
 
-Target frameworks: net10.0
+Target frameworks: net10.0, net11.0
 
 License: [MIT](../../../../licenses/mit) 
 

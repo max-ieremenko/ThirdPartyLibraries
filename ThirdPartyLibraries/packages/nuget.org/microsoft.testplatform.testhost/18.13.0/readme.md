@@ -3,7 +3,7 @@ Microsoft.TestPlatform.TestHost [18.13.0](https://www.nuget.org/packages/Microso
 
 Used by: ThirdPartyLibraries internal
 
-Target frameworks: net10.0
+Target frameworks: net10.0, net11.0
 
 License: [MIT](../../../../licenses/mit) 
 
