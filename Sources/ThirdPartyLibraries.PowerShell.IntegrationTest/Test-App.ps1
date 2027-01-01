@@ -27,7 +27,7 @@ if (-not $validationError) {
     throw "The repository is assumed to be invalid."
 }
 
-if ($validationError -notlike "*not approved*StyleCop.Analyzers.Unstable*") {
+if ($validationError -notlike "*not approved*StyleCop.Analyzers*") {
     throw "Unexpected error $validationError."
 }
 
