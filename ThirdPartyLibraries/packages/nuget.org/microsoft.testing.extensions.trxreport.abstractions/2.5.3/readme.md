@@ -3,7 +3,7 @@ Microsoft.Testing.Extensions.TrxReport.Abstractions [2.5.3](https://www.nuget.or
 
 Used by: ThirdPartyLibraries internal
 
-Target frameworks: net10.0
+Target frameworks: net10.0, net11.0
 
 License: [MIT](../../../../licenses/mit) 
 
